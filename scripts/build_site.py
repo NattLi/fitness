@@ -124,6 +124,25 @@ def build(data):
     strength_week = sum(1 for x in workouts if x["type"] in data["cycle"] and end - timedelta(days=6) <= date.fromisoformat(x["date"]) <= end)
     next_kind = data["plan"]["next"]
     next_template = data["templates"][next_kind]
+    latest_run = next((x for x in workouts if x["type"] == "RUN" and x.get("distance_km") is not None), None)
+    if latest_run:
+        run_device = next((t for t in latest_run["telemetry"] if t.get("pace")), {})
+        run_hr = (latest_run.get("heart_rate") or {}).get("avg")
+        run_stats = "".join(
+            f'<span><b>{h(value)}</b><small>{h(label)}</small></span>'
+            for value, label in [
+                (run_device.get("pace") or "—", "平均配速"),
+                (f"{run_hr} bpm" if run_hr is not None else "—", "平均心率"),
+                (run_device.get("duration") or "—", "用时"),
+            ]
+        )
+        hero_metric = f'''<a class="feature-card" href="#{h(latest_run['id'])}" aria-label="查看 {h(latest_run['date'])} 的户外跑记录">
+          <span class="feature-top"><span>最近户外跑</span><span aria-hidden="true">↗</span></span>
+          <span class="feature-distance">{latest_run['distance_km']:.2f}<small>km</small></span>
+          <span class="feature-stats">{run_stats}</span><span class="feature-date">{h(latest_run['date'])}</span></a>'''
+    else:
+        hero_metric = f'''<a class="feature-card" href="#next"><span class="feature-top"><span>下一练</span><span aria-hidden="true">↗</span></span>
+          <span class="feature-distance">{h(next_kind)}</span><span class="feature-date">{h(next_template['title'])}</span></a>'''
     last_same = next((x for x in workouts if x["type"] == next_kind), None)
     pending = data["plan"]["sequence_before_regular_cycle"]
     upcoming = " → ".join("Day " + x for x in pending) + " → 常规循环" if pending else "Day A → Day B → Day C · 松散循环"
@@ -139,21 +158,21 @@ def build(data):
         for x in reversed(data["sleep"])
     )
     site = f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="个人健身训练记录、下一练计划与身体趋势"><meta name="theme-color" content="#f6f4ee">
+    <meta name="description" content="个人健身训练记录、下一练计划与身体趋势"><meta name="theme-color" content="#111211">
     <title>Natt Fitness · 训练档案</title><link rel="stylesheet" href="styles.css"></head><body>
-    <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">N<span>·</span></span><span>NATT <b>FITNESS</b></span></a>
+    <header class="topbar"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M5 27 12 9h6l-7 18zm10 0L22 9h6l-7 18zm10 0 5-13h5l-5 13z"/></svg></span><span>NATT <b>FITNESS</b></span></a>
       <nav aria-label="主导航"><a href="#next">下一练</a><a href="#history">训练记录</a><a href="#trends">身体趋势</a></nav>
       <span class="updated">记录更新至 {h(data['updated_through'])}</span></header>
     <main id="top"><section class="hero"><div class="hero-copy"><span class="section-kicker"><span class="live-dot"></span> YOUR TRAINING JOURNAL</span>
       <h1>每一次训练，<br><em>都有迹可循。</em></h1><p>看清下一步，回顾每一步。力量、有氧、体感和身体数据，放在同一份持续更新的档案里。</p>
       <div class="hero-actions"><a class="button primary" href="#next">查看下一练 <span>↗</span></a><a class="button ghost" href="#history">回看训练记录</a></div></div>
-      <div class="hero-aside"><div class="hero-symbol">A<span>→</span>B<span>→</span>C</div><div><span>松散循环 · 不固定星期</span><strong>照自己的节奏，持续向前。</strong></div></div></section>
+      <div class="hero-visual"><img src="track-hero.webp" alt="" fetchpriority="high" width="1536" height="1024">{hero_metric}<span class="visual-credit" aria-hidden="true">NATT / FIELD NOTES</span></div></section>
     <section class="stat-strip" aria-label="近期概况"><div><span>最近一次训练</span><strong>{h(workouts[0]['date'][5:])}</strong><small>{h(workouts[0]['title'])}</small></div>
       <div><span>近 7 天力量训练</span><strong>{strength_week}<small>次</small></strong><small>截至档案更新日</small></div>
       <div><span>最新准确体重</span><strong>{latest_weight['weight_kg']:.2f}<small>kg</small></strong><small>{h(latest_weight['date'])}</small></div>
       <div><span>近 7 天体重均值</span><strong>{metric(week_avg, '', 2)}<small>kg</small></strong><small>{len(week)} 次有效测量</small></div></section>
     <section class="content-section next-section" id="next"><div class="section-heading"><div><span class="section-kicker">01 / NEXT SESSION</span><h2>下一练</h2></div><p>按 A → B → C 松散循环，临时调整会写明原因。</p></div>
-      <div class="next-grid"><article class="next-card"><div class="next-top"><span class="status-pill">{h(data['plan']['status'])}</span><span>日期待定</span></div>
+      <div class="next-grid"><article class="next-card" data-day="{h(next_kind)}"><div class="next-top"><span class="status-pill">{h(data['plan']['status'])}</span><span>日期待定</span></div>
         <div class="next-title"><span>DAY {h(next_kind)}</span><h3>{h(next_template['title'])}</h3><p>{h(next_template['subtitle'])}</p></div>
         <div class="sequence"><span>后续顺序</span><strong>{h(upcoming)}</strong></div><p class="reason">{h(data['plan']['reason'])}</p></article>
         <article class="plan-card"><div class="card-title"><h3>训练清单</h3><span>参考原档案计划</span></div><ol>{plan_rows}</ol>
