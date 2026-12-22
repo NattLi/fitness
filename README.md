@@ -1,0 +1,50 @@
+# Natt Fitness
+
+个人训练档案与静态网页。网页入口为 [`docs/index.html`](docs/index.html)，预定公开域名为 `fitness.natt.cc`。历史总档案保留在 [`nanli-fitness-github.md`](nanli-fitness-github.md)；从现在起，新增记录写入 [`data/fitness.json`](data/fitness.json)，网页由脚本重新生成。
+
+## 当前状态
+
+- 已迁移 2026-12-09 至 12-21 的 6 次训练、6 条体重记录和 3 条睡眠记录。
+- 12-21 原定 Day A，因前一天 8.71 km 户外慢跑而与 Day B 对调。下一练 Day A，随后 Day C，之后回到 A→B→C 松散循环。每周没有固定训练日。
+- 网站完全公开；数据、原文档和生成的页面都会进入同一个公开仓库。不要把密码、密钥或不打算公开的内容写入项目。
+- GitHub 仓库、Pages 设置和 `fitness.natt.cc` 的 DNS 仍需连接后发布。本地 `docs/CNAME` 已准备好，但仅靠这个文件不会完成域名绑定。
+
+## 本地生成与预览
+
+需要 Python 3，无第三方依赖。
+
+```sh
+python3 scripts/advance_plan.py
+python3 scripts/build_site.py
+python3 -m http.server 8765 --directory docs
+```
+
+浏览器打开 `http://localhost:8765`。`build_site.py` 会验证训练 ID、日期、身体数据范围、下一练计划，并生成 `docs/index.html`。生成过程不会改动原始数据。
+
+## 每次在 Codex 对话里记录
+
+可以直接说“今天练了腿……”“今早体重 83.8 kg……”或发送设备截图。Codex 后续按以下顺序处理：
+
+1. 对照原话和截图，在 `data/fitness.json` 增加一条训练、体重或睡眠记录。没有提供的字段用 `null`；近似值加 `"approximate": true`。每次训练保留客观记录、主观体感、设备来源和异常说明。
+2. 如果新增的是力量训练，运行 `python3 scripts/advance_plan.py`。它只在实际类型与当前计划一致时自动推进；若你临时换序，先把你确认的新顺序及原因写入 `plan`，再推进。独立跑步不改变 A/B/C 顺序。
+3. 更新 `updated_through`，运行 `python3 scripts/build_site.py`，检查首页的下一练、该次训练详情和趋势图。网页中不推测未提供的数值。
+4. 将数据和生成网页一起提交到 Git。公开仓库配置完成后推送，GitHub Pages 采用 `main` 分支的 `/docs` 目录。
+
+训练记录的 `id` 建议为 `YYYY-MM-DD-a`、`YYYY-MM-DD-b`、`YYYY-MM-DD-c`、`YYYY-MM-DD-run`；同日多次可在尾部加序号。`telemetry` 为各设备各一条；`heart_rate` 只写展示主值并说明来源。`exercises` 记录实际每组内容，不把模板当成已完成。`feeling` 保留体感原意，`context` 记录换序、天气、器械等背景。
+
+`plan.sequence_before_regular_cycle` 表示回到普通循环前仍待完成的模块。当前为 `["A", "C"]`；完成 A 后变为 `["C"]`，完成 C 后清空并回到 A。常规循环之后按 A→B→C 逐次推进，不按星期排课。
+
+## GitHub Pages 与域名
+
+目标仓库建议命名 `NattLi/fitness`（实际名称以创建结果为准），设为 **Public**，Pages 发布源选 `main` / `/docs`。在仓库 Settings → Pages 中设置 custom domain 为 `fitness.natt.cc` 并启用 HTTPS。DNS 服务商添加：
+
+```text
+类型    主机名     目标
+CNAME   fitness    NattLi.github.io
+```
+
+若 DNS 中已有 `fitness` 的 A、AAAA 或 CNAME 记录，需要先检查冲突再调整。GitHub 的[自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)说明，子域名 CNAME 应指向 `<user>.github.io`，不包含仓库名。Pages 配置完成后等待 DNS 和 HTTPS 证书生效，再用公网地址验证。
+
+## 数据说明
+
+体重图与 7 日均值排除标有 `approximate` 的测量。图表只展示已有记录；设备估算的体脂、热量、恢复时间等不用于自动作训练或医疗判断。既有原档案中的训练目标与康复原则仍可查阅，但后续若要改变训练安排，以你明确提供的新信息为准。

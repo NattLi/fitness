@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "updated_through": "2026-12-22",
+  "source": "nanli-fitness-github.md",
+  "cycle": ["A", "B", "C"],
+  "plan": {
+    "next": "A",
+    "date": null,
+    "status": "待执行",
+    "based_on_workout_id": "2026-12-21-b",
+    "sequence_before_regular_cycle": ["A", "C"],
+    "reason": "2026-12-20 完成 8.71 km 户外慢跑；原定 12-21 的 Day A 与 Day B 对调，12-21 已完成 Day B。下一练补 Day A，再练 Day C，之后恢复 A→B→C 松散循环。",
+    "confirmed_at": "2026-12-22"
+  },
+  "templates": {
+    "A": {
+      "title": "下肢集中日",
+      "subtitle": "腿部力量 · 坡走",
+      "accent": "#e2ad54",
+      "exercises": [
+        {"name": "史密斯架深蹲", "target": "4–5 组 × 8–12 次", "cue": "核心稳定，按当日状态选择负重"},
+        {"name": "坐姿腿屈伸", "target": "4–5 组 × 10–12 次", "cue": "单侧动作先左腿"},
+        {"name": "腿弯举", "target": "4–5 组 × 10–12 次", "cue": "留意小腿代偿"},
+        {"name": "髋内收 / 髋外展", "target": "各 3–5 组 × 12–15 次", "cue": "按器械和舒适度调整"},
+        {"name": "坡度快走", "target": "25–30 分钟", "cue": "原档案参考：9%–10% 坡度"}
+      ]
+    },
+    "B": {
+      "title": "背部 + 手臂",
+      "subtitle": "上肢拉 · 提踵 · 有氧",
+      "accent": "#7da8a3",
+      "exercises": [
+        {"name": "高位下拉", "target": "4 组 × 10–12 次", "cue": "沉肩启动"},
+        {"name": "坐姿划船", "target": "4 组 × 10–12 次", "cue": "优先左右独立把手"},
+        {"name": "辅助引体向上", "target": "4 组 × 8–12 次", "cue": "记录辅助重量"},
+        {"name": "牧师凳弯举", "target": "4 组 × 10–12 次", "cue": "控制下放"},
+        {"name": "软绳下压", "target": "4 组 × 10–12 次", "cue": "注明器械倍率"},
+        {"name": "核心 + 提踵", "target": "核心 2 组；提踵 3–4 组", "cue": "提踵先左后右"},
+        {"name": "收尾有氧", "target": "按当日状态安排", "cue": "形式与实际心率另行记录"}
+      ]
+    },
+    "C": {
+      "title": "胸部 + 肩部",
+      "subtitle": "上肢推 · 提踵 · 有氧",
+      "accent": "#b493af",
+      "exercises": [
+        {"name": "坐姿推胸 / 微上斜推胸", "target": "4–6 组 × 10–12 次", "cue": "记录器械与负重"},
+        {"name": "正向蝴蝶机夹胸", "target": "4–5 组 × 10–12 次", "cue": "控制肩部动作"},
+        {"name": "哑铃侧平举", "target": "4–5 组 × 10–12 次", "cue": "注意斜方肌代偿"},
+        {"name": "反向蝴蝶机飞鸟", "target": "3–5 组 × 10–15 次", "cue": "轻重量控制"},
+        {"name": "提踵", "target": "3–4 组 × 10–15 次", "cue": "先左后右"},
+        {"name": "收尾有氧", "target": "按当日状态安排", "cue": "形式与实际心率另行记录"}
+      ]
+    }
+  },
+  "body": [
+    {"date": "2026-12-06", "time": null, "weight_kg": 83.50, "body_fat_pct": 28.9, "muscle_kg": 56.4, "water_pct": 50.6, "waist_cm": null, "source": "Keep 体脂秤", "note": "力量启动前基准；得分 67"},
+    {"date": "2026-12-10", "time": "晨起", "weight_kg": 84.25, "body_fat_pct": 29.3, "muscle_kg": 56.6, "water_pct": null, "waist_cm": null, "source": "Keep 体脂秤", "note": "练胸后约 20 小时"},
+    {"date": "2026-12-18", "time": "07:33", "weight_kg": 84.20, "body_fat_pct": 28.8, "muscle_kg": 56.9, "water_pct": 50.7, "waist_cm": null, "source": "Keep 体脂秤", "note": "去脂体重 60.0 kg"},
+    {"date": "2026-12-20", "time": "07:55", "weight_kg": 84.10, "body_fat_pct": 29.2, "muscle_kg": 56.6, "water_pct": 50.4, "waist_cm": null, "source": "Keep 体脂秤", "note": "近 7 天运动消耗 2307 kcal"},
+    {"date": "2026-12-21", "time": "晨起", "weight_kg": 85.00, "approximate": true, "body_fat_pct": null, "muscle_kg": null, "water_pct": null, "waist_cm": null, "source": "仅称重，未测 BIA", "note": "穿袜测量；约 85 kg，不作为精确体成分数据"},
+    {"date": "2026-12-22", "time": "07:43", "weight_kg": 84.00, "body_fat_pct": 29.0, "muscle_kg": 56.7, "water_pct": 50.6, "waist_cm": null, "source": "Keep 体脂秤", "note": "近 7 天运动消耗 3487 kcal"}
+  ],
+  "sleep": [
+    {"date": "2026-12-10", "duration_min": 425, "score": "87–88", "deep_pct": 28, "rem_pct": 39, "source": "Keep Watch Pilot 1", "note": "12-09 练胸当晚"},
+    {"date": "2026-12-11", "duration_min": 452, "score": "87–88", "deep_pct": 25, "rem_pct": 43, "source": "Keep Watch Pilot 1", "note": "休息日"},
+    {"date": "2026-12-12", "duration_min": 418, "score": "87–88", "deep_pct": 28, "rem_pct": 38, "source": "Keep Watch Pilot 1", "note": "12-11 练腿后"}
+  ],
+  "workouts": [
+    {
+      "id": "2026-12-09-c", "date": "2026-12-09", "start": "12:00", "type": "C", "title": "胸 + 肩 + 跑步机", "duration_min": null,
+      "strength_sets": 21, "cardio": "跑步机 25 分钟", "distance_km": null,
+      "heart_rate": null, "telemetry": [],
+      "exercises": ["坐姿推胸 6 组 × 10–12 次（8–9 成力）", "正向蝴蝶机夹胸 5 组 × 10–12 次", "站姿斜 45° 哑铃平举 5 组 × 10–12 次", "反向蝴蝶机 5 组 × 10 次（最轻配重）"],
+      "feeling": "当晚胸肌发不上力；约 20 小时后胸大肌、上背和前锯肌酸胀；约 42–48 小时左胸外缘酸痛较明显，随后逐渐消退。左跟腱无异常。",
+      "context": "重启力量训练首练。"
+    },
+    {
+      "id": "2026-12-11-a", "date": "2026-12-11", "start": null, "type": "A", "title": "下肢集中日 + 坡走", "duration_min": 69.17,
+      "strength_sets": 25, "cardio": "9%–10% 坡走 25:01", "distance_km": 2.16,
+      "heart_rate": {"avg": 129, "max": 161, "source": "Keep Watch Pilot 1"},
+      "telemetry": [{"device": "Keep Watch Pilot 1", "duration": "01:09:10", "energy_kcal": 594, "load": 52, "hr_avg": 129, "hr_max": 161}],
+      "exercises": ["史密斯深蹲 5 组：两侧各 10 kg × 2 组、各 15 kg × 3 组", "坐姿腿屈伸 5 组 × 12 次（含左腿单侧 1 组）", "坐姿腿弯举 5 组：35 kg × 2、45 kg × 2、40 kg × 1", "髋内收 5 组", "髋外展 5 组（微前倾约 15°）"],
+      "feeling": "现场调低坡度，照顾跟腱。", "context": "跑步机面板 143 kcal。"
+    },
+    {
+      "id": "2026-12-16-b", "date": "2026-12-16", "start": "12:29", "type": "B", "title": "背 + 手臂 + 提踵 + 跑步机", "duration_min": 74.17,
+      "strength_sets": 24, "cardio": "跑步机 30 分钟", "distance_km": null,
+      "heart_rate": {"avg": 130, "max": 160, "source": "小米手环 11"},
+      "telemetry": [{"device": "小米手环 11", "duration": "01:14:10", "active_kcal": 697, "total_kcal": 831, "load": 86, "recovery_h": 26, "hr_avg": 130, "hr_max": 160}, {"device": "Keep Watch Pilot 1", "duration": "01:14:26", "energy_kcal": 611, "load": 64, "hr_avg": 125, "hr_max": 171, "note": "最高心率疑似轻度伪影"}],
+      "exercises": ["坐姿划船 4 组 × 35 kg", "辅助引体 75 kg 辅助：9 / 8 / 8 / 8", "牧师凳弯举：20 kg × 9；15 kg × 10 × 3", "龙门架软绳下压：15 kg × 12；25 kg × 12 × 3", "高位下拉：35 kg × 12 × 2；30 kg × 12 × 2", "单腿提踵 4 组 × 10 次"],
+      "feeling": "练后约 2 小时中下斜方肌和菱形肌先有感觉；次日酸胀均匀、温和。", "context": "感冒痊愈后首练。"
+    },
+    {
+      "id": "2026-12-18-c", "date": "2026-12-18", "start": null, "type": "C", "title": "胸 + 肩 + 提踵 + 跑步机", "duration_min": 76.12,
+      "strength_sets": 24, "cardio": "跑步机 30:04", "distance_km": 3.91,
+      "heart_rate": {"avg": 130, "max": 159, "source": "小米手环 11"},
+      "telemetry": [{"device": "小米手环 11", "duration": "01:16:07", "active_kcal": 674, "total_kcal": 811, "load": 93, "recovery_h": 29, "hr_avg": 130, "hr_max": 159}, {"device": "Keep Watch Pilot 1", "hr_max": 194, "load": 119, "note": "最高心率疑似步频锁死伪影，原档案不采信此负荷"}],
+      "exercises": ["坐姿推胸：40 × 12 / 45 × 12 / 50 × 12 / 55 × 10（力竭）/ 40 × 12 / 40 × 8（力竭），单位 kg", "正向夹胸：35 × 12 / 30 × 12 × 2 / 25 × 10 × 2，单位 kg", "反向飞鸟：25 × 12 / 20 kg 1 组（次数未记录）/ 20 × 12 × 2", "侧平举 5 kg：12 / 12 / 10 / 10", "提踵 5 组：单腿 2 组、双腿 3 组"],
+      "feeling": "洗澡穿衣时胸肩发软；随后 48–72 小时几乎没有明显延迟性酸痛。左跟腱已连续数月无晨僵。", "context": "跑步机面板 258 kcal。"
+    },
+    {
+      "id": "2026-12-20-run", "date": "2026-12-20", "start": "16:08", "type": "RUN", "title": "户外慢跑 8.71 km", "duration_min": 67.83,
+      "strength_sets": null, "cardio": "户外慢跑", "distance_km": 8.71,
+      "heart_rate": {"avg": 145, "max": 157, "source": "小米手环 11"},
+      "telemetry": [{"device": "小米手环 11", "duration": "01:07:50", "distance_km": 8.71, "pace": "7′47″/km", "active_kcal": 766, "total_kcal": 889, "load": 135, "recovery_h": 36, "hr_avg": 145, "hr_max": 157, "cadence_spm": 177, "vo2max": 42}, {"device": "Keep Watch Pilot 1", "duration": "01:07:10", "distance_km": 8.62, "pace": "7′47″/km", "energy_kcal": 695, "load": 107, "hr_avg": 144, "hr_max": 160}],
+      "splits": ["1 km 8′40″ / 132 bpm", "2 km 8′09″ / 143 bpm", "3 km 7′45″ / 143 bpm", "4 km 7′56″ / 142 bpm", "5 km 7′43″ / 145 bpm", "6 km 7′23″ / 147 bpm", "7 km 7′51″ / 148 bpm", "8 km 7′24″ / 150 bpm", "末段 0.62 km 6′53″ / 152 bpm"],
+      "exercises": [], "feeling": "未记录跑后主观体感。", "context": "宝鸡，晴，约 3℃、体感约 0℃。小米记录含进电梯后约 40 秒停表延迟。次日将原定腿日与背臂日对调。"
+    },
+    {
+      "id": "2026-12-21-b", "date": "2026-12-21", "start": "12:35", "type": "B", "title": "背 + 手臂 + 坡走", "duration_min": 66.9,
+      "strength_sets": 22, "cardio": "9% 坡走 25:17", "distance_km": 2.50,
+      "heart_rate": {"avg": 110, "max": 127, "source": "小米手环 11"},
+      "telemetry": [{"device": "小米手环 11", "duration": "01:06:54", "active_kcal": 324, "total_kcal": 444, "load": 30, "recovery_h": 20, "hr_avg": 110, "hr_max": 127}, {"device": "Keep Watch Pilot 1", "duration": "01:06:12", "energy_kcal": 423, "load": 14, "hr_avg": 108, "hr_max": 128}],
+      "exercises": ["高位下拉：35 × 12 / 40 × 12 / 40 × 12 / 40 × 10，单位 kg", "牧师凳弯举：25 × 12 / 25 × 8（力竭）/ 20 × 10 / 20 × 10，单位 kg", "辅助引体 75 kg 辅助：10 / 10 / 9 / 9", "坐姿划船：30 × 12 / 35 × 12 / 35 × 12 / 30 × 12，单位 kg", "高位下拉架软绳下压：15 × 10 / 15 × 8 / 10 × 10 / 10 × 9，单位 kg", "提踵减量 2 组（左右方式与次数未记录）"],
+      "feeling": "高位下拉、辅助引体和弯举较前次进步；坡走全程未扶手，自然摆臂。", "context": "原定 Day A（腿日）；因前一天户外慢跑 8.71 km，临时与 Day B 对调。下一练 Day A，随后 Day C。"
+    }
+  ]
+}
