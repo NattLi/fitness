@@ -43,7 +43,7 @@ README.md                  更新与发布操作说明
 1. 你在对话中说明当天发生的事，可以只发一条体重，也可以发完整训练和设备截图。
 2. Codex 将确定的事实写入 `data/fitness.json`，把体感和换序背景保留在相应训练中；模糊字段保持空白，并在回复中指出。
 3. 新增力量训练后运行循环推进脚本。若实际类型与计划不同，先依据你的说明修改后续顺序，再推进；跑步和休息日不改变下一练类型。
-4. 运行网页生成脚本，检查新记录、下一练和趋势图，并提交版本。GitHub Pages 配好后，推送即更新公网网页。
+4. 运行网页生成脚本，检查新记录、下一练和趋势图，提交并推送至 `main`。GitHub Pages 随后更新公网网页。
 
 ## 发布步骤与状态
 
@@ -53,9 +53,9 @@ README.md                  更新与发布操作说明
 | 构建静态网页 | 已完成本地版 | 下一练、历史筛选、趋势与手机布局可查看 |
 | 建立公开 GitHub 仓库 | 已完成 | [NattLi/fitness](https://github.com/NattLi/fitness) 包含源数据与 `/docs`；Pages 发布源为 `main` / `/docs` |
 | 配置自定义域名 | 已完成 | Pages 已通过 `fitness.natt.cc` 的 DNS 检查；Cloudflare 的 `fitness` CNAME 指向 `NattLi.github.io` |
-| 验证公网访问 | HTTP 已通过；HTTPS 待证书 | 域名 HTTP 返回页面；证书签发后开启强制 HTTPS，并核对页面与最新提交 |
+| 验证公网访问 | 已完成 | TLS 证书已获批准，已开启强制 HTTPS；[公网网站](https://fitness.natt.cc/)返回 HTTP 200，页面包含下一练计划 |
 
-GitHub Pages 已从 `/docs` 成功构建，域名 DNS 检查已通过，TLS 证书正在签发。[GitHub 官方说明](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)要求子域名 CNAME 指向用户的 `<user>.github.io`，不包含仓库名。
+GitHub Pages 已从 `/docs` 成功构建，域名 DNS 检查和 HTTPS 验证均已通过。[GitHub 官方说明](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)要求子域名 CNAME 指向用户的 `<user>.github.io`，不包含仓库名。
 
 ## 后续迭代
 

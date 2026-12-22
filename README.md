@@ -7,7 +7,7 @@
 - 已迁移 2026-12-09 至 12-21 的 6 次训练、6 条体重记录和 3 条睡眠记录。
 - 12-21 原定 Day A，因前一天 8.71 km 户外慢跑而与 Day B 对调。下一练 Day A，随后 Day C，之后回到 A→B→C 松散循环。每周没有固定训练日。
 - 网站完全公开；数据、原文档和生成的页面都会进入同一个公开仓库。不要把密码、密钥或不打算公开的内容写入项目。
-- GitHub Pages 已设置为 `main` 分支的 `/docs` 目录，Cloudflare 已添加 `fitness` CNAME（DNS only）；权威 DNS 和公共解析器已返回正确记录，GitHub 已通过域名检查。HTTPS 证书正在签发。
+- GitHub Pages 已设置为 `main` 分支的 `/docs` 目录，Cloudflare 已添加 `fitness` CNAME（DNS only）；权威 DNS 和公共解析器已返回正确记录，GitHub 已通过域名检查并开启强制 HTTPS。[公网网站](https://fitness.natt.cc/)已通过 HTTPS 验证。
 
 ## 本地生成与预览
 
@@ -28,7 +28,7 @@ python3 -m http.server 8765 --directory docs
 1. 对照原话和截图，在 `data/fitness.json` 增加一条训练、体重或睡眠记录。没有提供的字段用 `null`；近似值加 `"approximate": true`。每次训练保留客观记录、主观体感、设备来源和异常说明。
 2. 如果新增的是力量训练，运行 `python3 scripts/advance_plan.py`。它只在实际类型与当前计划一致时自动推进；若你临时换序，先把你确认的新顺序及原因写入 `plan`，再推进。独立跑步不改变 A/B/C 顺序。
 3. 更新 `updated_through`，运行 `python3 scripts/build_site.py`，检查首页的下一练、该次训练详情和趋势图。网页中不推测未提供的数值。
-4. 将数据和生成网页一起提交到 Git。公开仓库配置完成后推送，GitHub Pages 采用 `main` 分支的 `/docs` 目录。
+4. 将数据和生成网页一起提交到 Git，推送至 `main` 分支。GitHub Pages 从 `/docs` 发布。
 
 训练记录的 `id` 建议为 `YYYY-MM-DD-a`、`YYYY-MM-DD-b`、`YYYY-MM-DD-c`、`YYYY-MM-DD-run`；同日多次可在尾部加序号。`telemetry` 为各设备各一条；`heart_rate` 只写展示主值并说明来源。`exercises` 记录实际每组内容，不把模板当成已完成。`feeling` 保留体感原意，`context` 记录换序、天气、器械等背景。
 
@@ -43,7 +43,7 @@ python3 -m http.server 8765 --directory docs
 CNAME   fitness    NattLi.github.io
 ```
 
-GitHub 的[自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)说明，子域名 CNAME 应指向 `<user>.github.io`，不包含仓库名。GitHub Pages 已能通过 `http://fitness.natt.cc/` 返回页面；证书签发后需开启 Enforce HTTPS，并验证 `https://fitness.natt.cc/`。
+GitHub 的[自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)说明，子域名 CNAME 应指向 `<user>.github.io`，不包含仓库名。GitHub Pages 的 TLS 证书已获批准，Enforce HTTPS 已开启；[公网网站](https://fitness.natt.cc/)返回 HTTP 200。
 
 ## 数据说明
 
