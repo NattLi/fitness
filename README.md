@@ -7,7 +7,7 @@
 - 已迁移 2026-12-09 至 12-21 的 6 次训练、6 条体重记录和 3 条睡眠记录。
 - 12-21 原定 Day A，因前一天 8.71 km 户外慢跑而与 Day B 对调。下一练 Day A，随后 Day C，之后回到 A→B→C 松散循环。每周没有固定训练日。
 - 网站完全公开；数据、原文档和生成的页面都会进入同一个公开仓库。不要把密码、密钥或不打算公开的内容写入项目。
-- GitHub Pages 已设置为 `main` 分支的 `/docs` 目录，Cloudflare 已添加 `fitness` CNAME（DNS only）；域名解析与 HTTPS 证书生效仍待验证。
+- GitHub Pages 已设置为 `main` 分支的 `/docs` 目录，Cloudflare 已添加 `fitness` CNAME（DNS only）；权威 DNS 和公共解析器已返回正确记录，GitHub 已通过域名检查。HTTPS 证书正在签发。
 
 ## 本地生成与预览
 
@@ -43,7 +43,7 @@ python3 -m http.server 8765 --directory docs
 CNAME   fitness    NattLi.github.io
 ```
 
-GitHub 的[自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)说明，子域名 CNAME 应指向 `<user>.github.io`，不包含仓库名。等待 DNS 和 HTTPS 证书生效后，需用公网地址验证。
+GitHub 的[自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)说明，子域名 CNAME 应指向 `<user>.github.io`，不包含仓库名。GitHub Pages 已能通过 `http://fitness.natt.cc/` 返回页面；证书签发后需开启 Enforce HTTPS，并验证 `https://fitness.natt.cc/`。
 
 ## 数据说明
 

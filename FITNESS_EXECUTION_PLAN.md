@@ -52,10 +52,10 @@ README.md                  更新与发布操作说明
 | 迁移既有记录 | 已完成 | 6 次训练、6 条体重、3 条睡眠记录，包含 12-21 换序原因 |
 | 构建静态网页 | 已完成本地版 | 下一练、历史筛选、趋势与手机布局可查看 |
 | 建立公开 GitHub 仓库 | 已完成 | [NattLi/fitness](https://github.com/NattLi/fitness) 包含源数据与 `/docs`；Pages 发布源为 `main` / `/docs` |
-| 配置自定义域名 | 已配置，待生效 | 仓库 Pages 识别 `fitness.natt.cc`；Cloudflare 已添加 `fitness` CNAME 指向 `NattLi.github.io` |
-| 验证公网访问 | 待发布后检查 | 手机通过 HTTPS 打开域名，内容与最新提交一致 |
+| 配置自定义域名 | 已完成 | Pages 已通过 `fitness.natt.cc` 的 DNS 检查；Cloudflare 的 `fitness` CNAME 指向 `NattLi.github.io` |
+| 验证公网访问 | HTTP 已通过；HTTPS 待证书 | 域名 HTTP 返回页面；证书签发后开启强制 HTTPS，并核对页面与最新提交 |
 
-GitHub Pages 已从 `/docs` 成功构建。自定义域名的 DNS 传播和 HTTPS 证书仍待公网验证。[GitHub 官方说明](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)要求子域名 CNAME 指向用户的 `<user>.github.io`，不包含仓库名。
+GitHub Pages 已从 `/docs` 成功构建，域名 DNS 检查已通过，TLS 证书正在签发。[GitHub 官方说明](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)要求子域名 CNAME 指向用户的 `<user>.github.io`，不包含仓库名。
 
 ## 后续迭代
 
