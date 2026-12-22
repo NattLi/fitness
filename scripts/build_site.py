@@ -124,6 +124,15 @@ def build(data):
     strength_week = sum(1 for x in workouts if x["type"] in data["cycle"] and end - timedelta(days=6) <= date.fromisoformat(x["date"]) <= end)
     next_kind = data["plan"]["next"]
     next_template = data["templates"][next_kind]
+    notes_config = json.dumps({
+        "plan_type": next_kind,
+        "plan_title": next_template["title"],
+        "exercises": [
+            {"name": x["name"], "target": x["target"], "cue": x["cue"],
+             "kind": "cardio" if "分钟" in x["target"] or "有氧" in x["name"] or "坡度快走" in x["name"] else "strength"}
+            for x in next_template["exercises"]
+        ],
+    }, ensure_ascii=False).replace("<", "\\u003c")
     latest_run = next((x for x in workouts if x["type"] == "RUN" and x.get("distance_km") is not None), None)
     if latest_run:
         run_device = next((t for t in latest_run["telemetry"] if t.get("pace")), {})
@@ -176,7 +185,27 @@ def build(data):
         <div class="next-title"><span>DAY {h(next_kind)}</span><h3>{h(next_template['title'])}</h3><p>{h(next_template['subtitle'])}</p></div>
         <div class="sequence"><span>后续顺序</span><strong>{h(upcoming)}</strong></div><p class="reason">{h(data['plan']['reason'])}</p></article>
         <article class="plan-card"><div class="card-title"><h3>训练清单</h3><span>参考原档案计划</span></div><ol>{plan_rows}</ol>
-        <details class="reference"><summary>查看上次 Day {h(next_kind)} 的实际记录</summary><p>{h(last_same['date'] if last_same else '')} · {h(last_reference)}</p></details></article></div></section>
+        <details class="reference"><summary>查看上次 Day {h(next_kind)} 的实际记录</summary><p>{h(last_same['date'] if last_same else '')} · {h(last_reference)}</p></details>
+        <a class="notes-link" href="#session-notes">填写训练时备注 <span aria-hidden="true">↓</span></a></article></div>
+      <section class="session-notes" id="session-notes" aria-labelledby="notes-heading">
+        <div class="notes-heading"><div><span class="section-kicker">SESSION NOTES</span><h3 id="notes-heading">训练时备注</h3></div>
+          <span class="notes-progress" id="notes-progress" aria-live="polite">0 项完成</span></div>
+        <p class="notes-intro">现场填入实际重量、组数、次数和体感。每组数据不同时可以逐组填写，结束后下载 JSON 交给 Codex。</p>
+        <noscript><p>填写和下载需要启用 JavaScript。</p></noscript>
+        <form id="notes-form" novalidate hidden>
+          <div class="notes-meta"><label>训练日期<input type="date" name="date" required></label>
+            <p id="notes-plan"></p></div>
+          <div class="notes-exercises" id="notes-exercises"></div>
+          <button class="notes-add" type="button" id="notes-add">＋ 添加临时动作</button>
+          <div class="notes-session"><label>整次训练的主观感受<textarea name="session_feeling" rows="3" placeholder="例如精力、疲劳、疼痛或恢复情况"></textarea></label>
+            <label>其他背景<textarea name="context" rows="2" placeholder="例如换序原因、器械差异"></textarea></label></div>
+          <div class="notes-actions"><button class="notes-save" type="submit">保存 JSON ↓</button>
+            <button class="notes-reset" type="button" id="notes-reset">清空本机草稿</button></div>
+          <p class="notes-status" id="notes-status" role="status">草稿只保存在当前浏览器。下载后可将 JSON 发给 Codex。</p>
+        </form>
+      </section>
+      <script type="application/json" id="notes-config">{notes_config}</script>
+    </section>
     <section class="content-section" id="history"><div class="section-heading"><div><span class="section-kicker">02 / TRAINING LOG</span><h2>训练记录</h2></div><p>每次训练的客观数据和主观感受都保留在这里。</p></div>
       <div class="filter-row" role="group" aria-label="筛选训练"><button class="filter active" data-filter="ALL" aria-pressed="true">全部 <span>{len(workouts)}</span></button>
       <button class="filter" data-filter="A" aria-pressed="false">Day A</button><button class="filter" data-filter="B" aria-pressed="false">Day B</button><button class="filter" data-filter="C" aria-pressed="false">Day C</button><button class="filter" data-filter="RUN" aria-pressed="false">跑步</button></div>
@@ -191,7 +220,7 @@ def build(data):
       <div class="empty-metric"><span>下一步可补充</span><strong>腰围 · 静息心率 · HRV</strong><p>目前原档案缺少可连续绘图的数据，新增后会显示趋势。</p></div></article></div></section>
     <section class="closing"><span class="section-kicker">KEEP SHOWING UP</span><p>记录不是为了完美，<br>是为了看见自己的变化。</p><a href="#top">返回顶部 ↑</a></section></main>
     <footer><span>NATT FITNESS / PERSONAL TRAINING LOG</span><span>数据截至 {h(data['updated_through'])} · 内容由个人训练档案整理</span></footer>
-    <script src="app.js" defer></script></body></html>'''
+    <script src="app.js" defer></script><script src="session-notes.js" defer></script></body></html>'''
     (OUT / "index.html").write_text(site, encoding="utf-8")
     (OUT / "CNAME").write_text("fitness.natt.cc\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
