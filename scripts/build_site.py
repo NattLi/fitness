@@ -166,7 +166,7 @@ def build(data):
     <main id="top"><section class="hero"><div class="hero-copy"><span class="section-kicker"><span class="live-dot"></span> YOUR TRAINING JOURNAL</span>
       <h1>每一次训练，<br><em>都有迹可循。</em></h1><p>看清下一步，回顾每一步。力量、有氧、体感和身体数据，放在同一份持续更新的档案里。</p>
       <div class="hero-actions"><a class="button primary" href="#next">查看下一练 <span>↗</span></a><a class="button ghost" href="#history">回看训练记录</a></div></div>
-      <div class="hero-visual"><img src="track-hero.webp" alt="" fetchpriority="high" width="1920" height="1441">{hero_metric}<span class="visual-credit" aria-hidden="true">NATT / FIELD NOTES</span></div></section>
+      <div class="hero-visual"><img src="track-hero.webp" alt="" fetchpriority="high" width="1736" height="2320">{hero_metric}<span class="visual-credit" aria-hidden="true">NATT / FIELD NOTES</span></div></section>
     <section class="stat-strip" aria-label="近期概况"><div><span>最近一次训练</span><strong>{h(workouts[0]['date'][5:])}</strong><small>{h(workouts[0]['title'])}</small></div>
       <div><span>近 7 天力量训练</span><strong>{strength_week}<small>次</small></strong><small>截至档案更新日</small></div>
       <div><span>最新准确体重</span><strong>{latest_weight['weight_kg']:.2f}<small>kg</small></strong><small>{h(latest_weight['date'])}</small></div>

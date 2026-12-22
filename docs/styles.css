@@ -114,12 +114,12 @@ h1 em { color: var(--lime); font-style: normal; }
 .primary:hover { background: #e0ff65; }
 .ghost { color: var(--white); border: 1px solid #63675d; }
 .ghost:hover { background: #282b25; }
-.hero-visual { position: relative; min-height: 100%; overflow: hidden; background: #8b3e2b; isolation: isolate; }
-.hero-visual > img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: 53% 45%; z-index: -1; }
+.hero-visual { position: relative; min-height: 100%; overflow: hidden; background: #3b4632; isolation: isolate; }
+.hero-visual > img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: 50% 65%; z-index: -1; }
 .hero-visual::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, #08090644); z-index: -1; pointer-events: none; }
 .feature-card {
   position: absolute;
-  bottom: clamp(18px, 2.4vw, 38px);
+  top: clamp(18px, 2.4vw, 38px);
   left: clamp(18px, 2.4vw, 38px);
   width: clamp(210px, 18vw, 285px);
   padding: 16px 17px 14px;
@@ -308,7 +308,7 @@ footer { padding: 22px var(--gutter); display: flex; justify-content: space-betw
   .hero-actions { margin-top: 18px; }
   .button { min-height: 41px; padding: 0 15px; font-size: 13px; }
   .hero-visual { min-height: 290px; }
-  .feature-card { width: 195px; left: 16px; bottom: 16px; padding: 12px 14px; border-radius: 12px; }
+  .feature-card { width: 165px; left: 12px; top: 12px; padding: 10px 11px; border-radius: 12px; }
   .feature-distance { font-size: 43px; margin: 4px 0 7px; }
   .feature-stats { padding: 7px 0 3px; }
   .feature-stats b { font-size: 10px; }
