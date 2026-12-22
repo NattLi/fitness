@@ -1,13 +1,13 @@
 # Natt Fitness
 
-个人训练档案与静态网页。网页入口为 [`docs/index.html`](docs/index.html)，预定公开域名为 `fitness.natt.cc`。历史总档案保留在 [`nanli-fitness-github.md`](nanli-fitness-github.md)；从现在起，新增记录写入 [`data/fitness.json`](data/fitness.json)，网页由脚本重新生成。
+个人训练档案与静态网页。网页入口为 [`docs/index.html`](docs/index.html)，公开仓库为 [NattLi/fitness](https://github.com/NattLi/fitness)，域名为 `fitness.natt.cc`。历史总档案保留在 [`nanli-fitness-github.md`](nanli-fitness-github.md)；从现在起，新增记录写入 [`data/fitness.json`](data/fitness.json)，网页由脚本重新生成。
 
 ## 当前状态
 
 - 已迁移 2026-12-09 至 12-21 的 6 次训练、6 条体重记录和 3 条睡眠记录。
 - 12-21 原定 Day A，因前一天 8.71 km 户外慢跑而与 Day B 对调。下一练 Day A，随后 Day C，之后回到 A→B→C 松散循环。每周没有固定训练日。
 - 网站完全公开；数据、原文档和生成的页面都会进入同一个公开仓库。不要把密码、密钥或不打算公开的内容写入项目。
-- GitHub 仓库、Pages 设置和 `fitness.natt.cc` 的 DNS 仍需连接后发布。本地 `docs/CNAME` 已准备好，但仅靠这个文件不会完成域名绑定。
+- GitHub Pages 已设置为 `main` 分支的 `/docs` 目录，Cloudflare 已添加 `fitness` CNAME（DNS only）；域名解析与 HTTPS 证书生效仍待验证。
 
 ## 本地生成与预览
 
@@ -36,14 +36,14 @@ python3 -m http.server 8765 --directory docs
 
 ## GitHub Pages 与域名
 
-目标仓库建议命名 `NattLi/fitness`（实际名称以创建结果为准），设为 **Public**，Pages 发布源选 `main` / `/docs`。在仓库 Settings → Pages 中设置 custom domain 为 `fitness.natt.cc` 并启用 HTTPS。DNS 服务商添加：
+当前仓库为 **Public**，Pages 发布源是 `main` / `/docs`，自定义域名为 `fitness.natt.cc`。Cloudflare 已添加：
 
 ```text
 类型    主机名     目标
 CNAME   fitness    NattLi.github.io
 ```
 
-若 DNS 中已有 `fitness` 的 A、AAAA 或 CNAME 记录，需要先检查冲突再调整。GitHub 的[自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)说明，子域名 CNAME 应指向 `<user>.github.io`，不包含仓库名。Pages 配置完成后等待 DNS 和 HTTPS 证书生效，再用公网地址验证。
+GitHub 的[自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)说明，子域名 CNAME 应指向 `<user>.github.io`，不包含仓库名。等待 DNS 和 HTTPS 证书生效后，需用公网地址验证。
 
 ## 数据说明
 
