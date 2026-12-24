@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_through": "2026-12-22",
+  "updated_through": "2026-12-24",
   "source": "nanli-fitness-github.md",
   "cycle": ["A", "B", "C"],
   "plan": {
-    "next": "A",
+    "next": "C",
     "date": null,
     "status": "待执行",
-    "based_on_workout_id": "2026-12-21-b",
-    "sequence_before_regular_cycle": ["A", "C"],
-    "reason": "2026-12-20 完成 8.71 km 户外慢跑；原定 12-21 的 Day A 与 Day B 对调，12-21 已完成 Day B。下一练补 Day A，再练 Day C，之后恢复 A→B→C 松散循环。",
-    "confirmed_at": "2026-12-22"
+    "based_on_workout_id": "2026-12-24-a",
+    "sequence_before_regular_cycle": ["C"],
+    "reason": "2026-12-24 已完成 Day A；按当前松散循环，下一练为 Day C。",
+    "confirmed_at": "2026-12-24"
   },
   "templates": {
     "A": {
@@ -59,7 +59,8 @@
     {"date": "2026-12-18", "time": "07:33", "weight_kg": 84.20, "body_fat_pct": 28.8, "muscle_kg": 56.9, "water_pct": 50.7, "waist_cm": null, "source": "Keep 体脂秤", "note": "去脂体重 60.0 kg"},
     {"date": "2026-12-20", "time": "07:55", "weight_kg": 84.10, "body_fat_pct": 29.2, "muscle_kg": 56.6, "water_pct": 50.4, "waist_cm": null, "source": "Keep 体脂秤", "note": "近 7 天运动消耗 2307 kcal"},
     {"date": "2026-12-21", "time": "晨起", "weight_kg": 85.00, "approximate": true, "body_fat_pct": null, "muscle_kg": null, "water_pct": null, "waist_cm": null, "source": "仅称重，未测 BIA", "note": "穿袜测量；约 85 kg，不作为精确体成分数据"},
-    {"date": "2026-12-22", "time": "07:43", "weight_kg": 84.00, "body_fat_pct": 29.0, "muscle_kg": 56.7, "water_pct": 50.6, "waist_cm": null, "source": "Keep 体脂秤", "note": "近 7 天运动消耗 3487 kcal"}
+    {"date": "2026-12-22", "time": "07:43", "weight_kg": 84.00, "body_fat_pct": 29.0, "muscle_kg": 56.7, "water_pct": 50.6, "waist_cm": null, "source": "Keep 体脂秤", "note": "近 7 天运动消耗 3487 kcal"},
+    {"date": "2026-12-24", "time": "07:30", "weight_kg": 84.35, "body_fat_pct": 29.2, "muscle_kg": 56.6, "water_pct": 50.4, "waist_cm": null, "source": "Keep 体脂秤", "note": "标准空腹光脚测量。BMI 27.9；骨骼肌率 39.6%；去脂体重 59.7 kg；原文同时记载 FFMI 19.7 和修正约 20.1，口径待核；内脏脂肪等级 13；皮下脂肪 19.5%；基础代谢 1676 kcal；骨量 3.1 kg。Keep 七日趋势显示体重约下降 0.25 kg、体脂约下降 0.2%，近 7 天运动消耗 2722 kcal。较 12-23 06:15 为 -0.20 kg，但该次测量尚未录入档案。"}
   ],
   "sleep": [
     {"date": "2026-12-10", "duration_min": 425, "score": "87–88", "deep_pct": 28, "rem_pct": 39, "source": "Keep Watch Pilot 1", "note": "12-09 练胸当晚"},
@@ -114,6 +115,25 @@
       "telemetry": [{"device": "小米手环 11", "duration": "01:06:54", "active_kcal": 324, "total_kcal": 444, "load": 30, "recovery_h": 20, "hr_avg": 110, "hr_max": 127}, {"device": "Keep Watch Pilot 1", "duration": "01:06:12", "energy_kcal": 423, "load": 14, "hr_avg": 108, "hr_max": 128}],
       "exercises": ["高位下拉：35 × 12 / 40 × 12 / 40 × 12 / 40 × 10，单位 kg", "牧师凳弯举：25 × 12 / 25 × 8（力竭）/ 20 × 10 / 20 × 10，单位 kg", "辅助引体 75 kg 辅助：10 / 10 / 9 / 9", "坐姿划船：30 × 12 / 35 × 12 / 35 × 12 / 30 × 12，单位 kg", "高位下拉架软绳下压：15 × 10 / 15 × 8 / 10 × 10 / 10 × 9，单位 kg", "提踵减量 2 组（左右方式与次数未记录）"],
       "feeling": "高位下拉、辅助引体和弯举较前次进步；坡走全程未扶手，自然摆臂。", "context": "原定 Day A（腿日）；因前一天户外慢跑 8.71 km，临时与 Day B 对调。下一练 Day A，随后 Day C。"
+    },
+    {
+      "id": "2026-12-24-a", "date": "2026-12-24", "start": "12:24", "type": "A", "title": "腿 + 提踵 + 坡走", "duration_min": 72.92,
+      "strength_sets": 25, "cardio": "跑步机：热身 5 分钟，0% 坡度、6.0 km/h；收尾 6% 坡度快走 23:56", "distance_km": 2.80,
+      "heart_rate": {"avg": 122, "max": 157, "source": "Keep Watch Pilot 1"},
+      "telemetry": [
+        {"device": "Keep Watch Pilot 1", "duration": "01:12:55", "energy_kcal": 572, "load": 37, "hr_avg": 122, "hr_max": 157, "aerobic_effect": 2.6, "anaerobic_effect": 2.5, "note": "低中强度 ≤146 bpm 占 98%（71:17）；147–159 bpm 共 01:33；≥160 bpm 为 00:00。练后记录以该设备热量为较可靠参考。"},
+        {"device": "小米手环 11", "duration": "01:12:34", "active_kcal": 729, "total_kcal": 859, "load": 93, "recovery_h": 28, "hr_avg": 132, "hr_max": 179, "aerobic_effect": 3.6, "anaerobic_effect": 1.1, "note": "最大心率尖峰出现在握杠深蹲与提踵段，疑似握杠 PPG 干扰。"}
+      ],
+      "exercises": [
+        "史密斯架深蹲 5 组：第 1–3 组单边 15 kg × 12；第 4 组单边 20 kg × 10；第 5 组单边 15 kg × 10（未计空杆）",
+        "双脚与单脚徒手提踵 4 组 × 10 次，穿插在深蹲前 4 组组间",
+        "坐姿腿弯举 4 组：40 kg × 12；45 kg × 12 × 2；50 kg × 12",
+        "坐姿髋外展 4 组：40 kg × 12；45 kg × 12；50 kg × 12 × 2",
+        "坐姿髋内收 4 组：40 kg × 12；40 kg × 10；35 kg × 10 × 2",
+        "坐姿腿屈伸 4 组：35 kg × 10；35 kg × 12 × 2；40 kg × 12"
+      ],
+      "feeling": "整体发力感好；腿部大肌群训练时心率很快升至约 150 bpm。深蹲收尾加组；腿弯举第 2–3 组泵感强但未力竭，第 4 组接近力竭且未见明显小腿代偿；髋外展第 4 组最后 2 次出现代偿；髋内收第 2–4 组力竭；腿屈伸第 4 组有轻微弹腿发力。提踵未报告明显抽筋或剧痛。",
+      "context": "12-23 因往返约 400 km 长途出差被动休息，原定 Day A 顺延至今日。热身约 0.5 km，收尾 2.30 km、面板 152 kcal、平均心率未测；跑步机合计约 28:56 和 2.80 km。收尾面板显示 6% 坡度、5.9 km/h；原文将 6% 是否为主动降坡护跟腱、是否全程未扶手及跟腱即时体感列为待确认，未记录为已确认事实。"
     }
   ]
 }
