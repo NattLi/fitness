@@ -13,9 +13,34 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "fitness.json"
 OUT = ROOT / "docs"
 
+EXERCISE_ALIASES = {
+    "史密斯架深蹲": ("史密斯架深蹲", "史密斯深蹲"),
+    "辅助引体向上": ("辅助引体向上", "辅助引体"),
+    "坐姿推胸 / 微上斜推胸": ("坐姿推胸", "微上斜推胸"),
+    "正向蝴蝶机夹胸": ("正向蝴蝶机夹胸", "正向夹胸"),
+    "哑铃侧平举": ("哑铃侧平举", "侧平举"),
+    "反向蝴蝶机飞鸟": ("反向蝴蝶机飞鸟", "反向飞鸟"),
+    "坐姿髋内收 / 髋外展": ("髋内收", "髋外展"),
+    "核心 + 提踵": ("核心", "提踵"),
+}
+
 
 def h(value):
     return html.escape(str(value), quote=True)
+
+
+def previous_reference(exercise, workout):
+    if not workout:
+        return "暂无同类训练记录"
+    name = exercise["name"]
+    aliases = EXERCISE_ALIASES.get(name, (name,))
+    matches = [actual for actual in workout.get("exercises", [])
+               if any(alias in actual for alias in aliases)]
+    if matches:
+        return "；".join(matches)
+    if any(term in name for term in ("有氧", "跑步机", "坡度快走")):
+        return workout.get("cardio") or "上次未记录有氧内容"
+    return "上次未记录对应动作"
 
 
 def validate(data):
@@ -149,9 +174,15 @@ def build(data):
         hero_metric = f'''<a class="feature-card" href="#next"><span class="feature-top"><span>下一练</span><span aria-hidden="true">↗</span></span>
           <span class="feature-distance">{h(next_kind)}</span><span class="feature-date">{h(next_template['title'])}</span></a>'''
     last_same = next((x for x in workouts if x["type"] == next_kind), None)
+    previous_label = f'上次 {last_same["date"][5:]}' if last_same else "无上次记录"
     pending = data["plan"]["sequence_before_regular_cycle"]
     upcoming = " → ".join("Day " + x for x in pending) + " → 常规循环" if pending else "Day A → Day B → Day C · 松散循环"
-    plan_rows = "".join(f'<li><span class="plan-number">{i:02d}</span><span><strong>{h(x["name"])}</strong><small>{h(x["cue"])}</small></span><b>{h(x["target"])}</b></li>' for i, x in enumerate(next_template["exercises"], 1))
+    plan_rows = "".join(
+        f'<li><span class="plan-number">{i:02d}</span><span class="plan-exercise"><strong>{h(x["name"])}</strong>'
+        f'<small>{h(x["cue"])}</small><small class="last-reference">{h(previous_label)}'
+        f' · {h(previous_reference(x, last_same))}</small></span><b>{h(x["target"])}</b></li>'
+        for i, x in enumerate(next_template["exercises"], 1)
+    )
     last_reference = "；".join(last_same["exercises"]) if last_same else "暂无同类训练记录"
     body_rows = "".join(
         f'<tr><td>{h(x["date"][5:])}</td><td><strong>{"约 " if x.get("approximate") else ""}{x["weight_kg"]:.2f}</strong></td>'
@@ -180,7 +211,7 @@ def build(data):
       <div class="next-grid"><article class="next-card" data-day="{h(next_kind)}"><div class="next-top"><span class="status-pill">{h(data['plan']['status'])}</span><span>日期待定</span></div>
         <div class="next-title"><span>DAY {h(next_kind)}</span><h3>{h(next_template['title'])}</h3><p>{h(next_template['subtitle'])}</p></div>
         <div class="sequence"><span>后续顺序</span><strong>{h(upcoming)}</strong></div><p class="reason">{h(data['plan']['reason'])}</p></article>
-        <article class="plan-card"><div class="card-title"><h3>训练清单</h3><span>参考原档案计划</span></div><ol>{plan_rows}</ol>
+        <article class="plan-card"><div class="card-title"><h3>训练清单</h3><span>计划目标 · 上次实练</span></div><ol>{plan_rows}</ol>
         <details class="reference"><summary>查看上次 Day {h(next_kind)} 的实际记录</summary><p>{h(last_same['date'] if last_same else '')} · {h(last_reference)}</p></details>
         <a class="notes-link" href="#session-notes">填写训练时备注 <span aria-hidden="true">↓</span></a></article></div>
       <section class="session-notes" id="session-notes" aria-labelledby="notes-heading">

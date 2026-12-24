@@ -228,6 +228,7 @@ h1 em { color: var(--lime); font-style: normal; }
 .plan-card li strong, .plan-card li small { display: block; }
 .plan-card li strong { font-size: 15px; }
 .plan-card li small { font-size: 12px; color: var(--muted); }
+.plan-card li small.last-reference { margin-top: 3px; color: #456000; line-height: 1.5; }
 .plan-card li b { font-size: 12px; white-space: nowrap; font-weight: 650; }
 .reference { margin-top: 17px; font-size: 12px; }
 .reference summary { cursor: pointer; font-weight: 750; }
