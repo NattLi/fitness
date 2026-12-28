@@ -270,6 +270,17 @@ h1 em { color: var(--lime); font-style: normal; }
 .grid { stroke: #dfe2d9; stroke-width: 1; }
 .axis { fill: #62665e; font: 12px Arial, sans-serif; }
 .chart-note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 4px 0 0; }
+.chart-ranges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chart-ranges[hidden], .chart-view[hidden], .chart-readout[hidden] { display: none; }
+.chart-ranges button { border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--muted); padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.chart-ranges button[aria-pressed="true"] { background: #20231f; color: white; border-color: #20231f; }
+.chart-point { cursor: pointer; outline: none; }
+.point-hit { fill: transparent; }
+.point-dot { stroke: white; stroke-width: 1.5; }
+.chart-point.is-active .point-dot, .chart-point:focus-visible .point-dot { stroke: #20231f; stroke-width: 3; r: 7px; }
+.chart-guide { visibility: hidden; stroke: #81877d; stroke-width: 1.5; stroke-dasharray: 4 4; pointer-events: none; }
+.chart-view.has-selection .chart-guide { visibility: visible; }
+.chart-readout { margin: 5px 0 9px; min-height: 1.5em; font-size: 13px; font-weight: 650; color: var(--muted); }
 .table-grid { margin-top: 16px; }
 .table-heading { align-items: center; margin-bottom: 12px; }
 .table-scroll { overflow: auto; }

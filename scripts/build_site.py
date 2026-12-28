@@ -79,35 +79,61 @@ def metric(value, suffix="", decimals=0):
     return f"{value:.{decimals}f}{suffix}" if isinstance(value, (int, float)) else f"{value}{suffix}"
 
 
-def line_chart(items, key, title, suffix, color, *, skip_approx=False):
-    points = [(date.fromisoformat(x["date"]), x[key]) for x in items
-              if x.get(key) is not None and (not skip_approx or not x.get("approximate"))]
+def chart_svg(points, key, title, suffix, color):
     if not points:
         return f'<div class="empty-chart">{h(title)}：尚无数据</div>'
-    points.sort()
     left, right, top, bottom = 45, 660, 24, 182
-    low = min(v for _, v in points)
-    high = max(v for _, v in points)
+    low = min(v for _, v, _ in points)
+    high = max(v for _, v, _ in points)
     pad = max((high - low) * .22, .15 if key == "weight_kg" else .1)
     low, high = low - pad, high + pad
     first, last = points[0][0], points[-1][0]
     span = max((last - first).days, 1)
-    xcoord = lambda d: left + (d - first).days / span * (right - left)
+    xcoord = lambda d: (left + right) / 2 if first == last else left + (d - first).days / span * (right - left)
     ycoord = lambda v: bottom - (v - low) / (high - low) * (bottom - top)
-    line = " ".join(f"{xcoord(d):.1f},{ycoord(v):.1f}" for d, v in points)
+    line = " ".join(f"{xcoord(d):.1f},{ycoord(v):.1f}" for d, v, _ in points)
     grid = "".join(
         f'<line x1="{left}" x2="{right}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
         f'<text x="4" y="{y+4:.1f}" class="axis">{h(metric(high-(high-low)*i/3, "", 1))}</text>'
         for i, y in enumerate([top, top + (bottom-top)/3, top + 2*(bottom-top)/3, bottom])
     )
-    dots = "".join(
-        f'<circle cx="{xcoord(d):.1f}" cy="{ycoord(v):.1f}" r="5" fill="{color}">'
-        f'<title>{h(d.isoformat())} · {h(metric(v, suffix, 1))}</title></circle>'
-        for d, v in points
+    dots = []
+    for i, (d, v, time) in enumerate(points):
+        label = f'{d.isoformat()}{(" " + time) if time else ""} · {metric(v, suffix, 2 if key == "weight_kg" else 1)}'
+        dots.append(
+            f'<g class="chart-point" tabindex="0" role="button" aria-label="{h(label)}" '
+            f'data-label="{h(label)}" data-x="{xcoord(d):.1f}" data-y="{ycoord(v):.1f}">'
+            f'<circle class="point-hit" cx="{xcoord(d):.1f}" cy="{ycoord(v):.1f}" r="14"/>'
+            f'<circle class="point-dot" cx="{xcoord(d):.1f}" cy="{ycoord(v):.1f}" r="5" fill="{color}"/>'
+            f'<title>{h(label)}</title></g>'
+        )
+    labels = (f'<text x="{left}" y="207" class="axis">{h(first.strftime("%m/%d"))}</text>'
+              f'<text x="{right}" y="207" text-anchor="end" class="axis">{h(last.strftime("%m/%d"))}</text>') if first != last else (
+              f'<text x="{(left + right) / 2}" y="207" text-anchor="middle" class="axis">{h(first.strftime("%m/%d"))}</text>')
+    return (f'<svg viewBox="0 0 680 220" role="group" aria-label="{h(title)}，{len(points)} 个数据点">'
+            f'{grid}<polyline points="{line}" fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<line class="chart-guide" y1="{top}" y2="{bottom}"/>{"".join(dots)}{labels}</svg>')
+
+
+def line_chart(items, key, title, suffix, color, end, *, skip_approx=False):
+    points = [(date.fromisoformat(x["date"]), x[key], x.get("time") or "") for x in items
+              if x.get(key) is not None and (not skip_approx or not x.get("approximate"))]
+    points.sort(key=lambda point: (point[0], point[2]))
+    if not points:
+        return f'<div class="empty-chart">{h(title)}：尚无数据</div>'
+    ranges = [("all", "全部", None), ("30", "近 30 天", 30), ("7", "近 7 天", 7)]
+    buttons = "".join(
+        f'<button type="button" data-range="{value}" aria-pressed="{str(value == "all").lower()}">{label}</button>'
+        for value, label, _ in ranges
     )
-    labels = f'<text x="{left}" y="207" class="axis">{h(first.strftime("%m/%d"))}</text><text x="{right}" y="207" text-anchor="end" class="axis">{h(last.strftime("%m/%d"))}</text>'
-    return (f'<div class="chart-wrap"><svg viewBox="0 0 680 220" role="img" aria-label="{h(title)}，{len(points)} 个数据点">'
-            f'{grid}<polyline points="{line}" fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>{dots}{labels}</svg></div>')
+    views = []
+    for value, _, days in ranges:
+        selected = points if days is None else [p for p in points if end - timedelta(days=days - 1) <= p[0] <= end]
+        views.append(f'<div class="chart-view" data-view="{value}"{" hidden" if value != "all" else ""}>'
+                     f'{chart_svg(selected, key, title, suffix, color)}</div>')
+    return (f'<div class="chart-interactive"><div class="chart-ranges" hidden aria-label="{h(title)}时间范围">{buttons}</div>'
+            f'<div class="chart-wrap">{"".join(views)}</div>'
+            f'<p class="chart-readout" hidden></p></div>')
 
 
 def workout_card(item):
@@ -236,15 +262,15 @@ def build(data):
       <div class="workout-list">{''.join(workout_card(x) for x in workouts)}</div></section>
     <section class="content-section" id="trends"><div class="section-heading"><div><span class="section-kicker">03 / BODY & RECOVERY</span><h2>身体趋势</h2></div><p>先看连续记录，再看单次起伏。近似值不进入体重趋势计算。</p></div>
       <div class="chart-grid"><article class="panel"><div class="panel-heading"><div><span>体重</span><h3>{latest_weight['weight_kg']:.2f} <small>kg</small></h3></div><span class="badge">{len([x for x in body if not x.get('approximate')])} 次有效测量</span></div>
-        {line_chart(body, 'weight_kg', '体重趋势', ' kg', '#197e74', skip_approx=True)}<p class="chart-note">12-21 约 85 kg 为穿袜测量，仅保留在记录表，不参与曲线和均值。</p></article>
+        {line_chart(body, 'weight_kg', '体重趋势', ' kg', '#197e74', end, skip_approx=True)}<p class="chart-note">12-21 约 85 kg 为穿袜测量，仅保留在记录表，不参与曲线和均值。</p></article>
       <article class="panel"><div class="panel-heading"><div><span>体脂秤体脂率</span><h3>{latest_fat['body_fat_pct']:.1f}<small>%</small></h3></div><span class="badge">Keep 体脂秤</span></div>
-        {line_chart(body, 'body_fat_pct', '体脂秤体脂率趋势', '%', '#b8795c')}<p class="chart-note">体脂秤数值受水分等因素影响；此图展示测量记录，不判断短期脂肪变化。</p></article></div>
+        {line_chart(body, 'body_fat_pct', '体脂秤体脂率趋势', '%', '#b8795c', end)}<p class="chart-note">体脂秤数值受水分等因素影响；此图展示测量记录，不判断短期脂肪变化。</p></article></div>
       <div class="table-grid"><article class="panel table-panel"><div class="table-heading"><h3>体成分记录</h3><span>腰围尚无数据</span></div><div class="table-scroll"><table><thead><tr><th>日期</th><th>体重 kg</th><th>体脂</th><th>肌肉量</th><th>来源</th></tr></thead><tbody>{body_rows}</tbody></table></div></article>
       <article class="panel table-panel"><div class="table-heading"><h3>睡眠记录</h3><span>历史基线</span></div><div class="table-scroll"><table><thead><tr><th>日期</th><th>时长</th><th>评分</th><th>设备</th></tr></thead><tbody>{sleep_rows}</tbody></table></div>
       <div class="empty-metric"><span>下一步可补充</span><strong>腰围 · 静息心率 · HRV</strong><p>目前原档案缺少可连续绘图的数据，新增后会显示趋势。</p></div></article></div></section>
     <section class="closing"><span class="section-kicker">KEEP SHOWING UP</span><p>记录不是为了完美，<br>是为了看见自己的变化。</p><a href="#top">返回顶部 ↑</a></section></main>
     <footer><span>NATT FITNESS / PERSONAL TRAINING LOG</span><span>数据截至 {h(data['updated_through'])} · 内容由个人训练档案整理</span></footer>
-    <script src="app.js" defer></script><script src="session-notes.js" defer></script></body></html>'''
+    <script src="app.js" defer></script><script src="body-charts.js" defer></script><script src="session-notes.js" defer></script></body></html>'''
     (OUT / "index.html").write_text(site, encoding="utf-8")
     (OUT / "CNAME").write_text("fitness.natt.cc\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
