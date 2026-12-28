@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_through": "2026-12-24",
+  "updated_through": "2026-12-28",
   "source": "nanli-fitness-github.md",
   "cycle": ["A", "B", "C"],
   "plan": {
-    "next": "C",
+    "next": "A",
     "date": null,
     "status": "待执行",
-    "based_on_workout_id": "2026-12-24-a",
-    "sequence_before_regular_cycle": ["C"],
-    "reason": "2026-12-24 已完成 Day A；按当前松散循环，下一练为 Day C。",
-    "confirmed_at": "2026-12-24"
+    "based_on_workout_id": "2026-12-28-c",
+    "sequence_before_regular_cycle": [],
+    "reason": "2026-12-28 已完成 Day C；按当前松散循环，下一练为 Day A。",
+    "confirmed_at": "2026-12-28"
   },
   "templates": {
     "A": {
@@ -60,7 +60,8 @@
     {"date": "2026-12-20", "time": "07:55", "weight_kg": 84.10, "body_fat_pct": 29.2, "muscle_kg": 56.6, "water_pct": 50.4, "waist_cm": null, "source": "Keep 体脂秤", "note": "近 7 天运动消耗 2307 kcal"},
     {"date": "2026-12-21", "time": "晨起", "weight_kg": 85.00, "approximate": true, "body_fat_pct": null, "muscle_kg": null, "water_pct": null, "waist_cm": null, "source": "仅称重，未测 BIA", "note": "穿袜测量；约 85 kg，不作为精确体成分数据"},
     {"date": "2026-12-22", "time": "07:43", "weight_kg": 84.00, "body_fat_pct": 29.0, "muscle_kg": 56.7, "water_pct": 50.6, "waist_cm": null, "source": "Keep 体脂秤", "note": "近 7 天运动消耗 3487 kcal"},
-    {"date": "2026-12-24", "time": "07:30", "weight_kg": 84.35, "body_fat_pct": 29.2, "muscle_kg": 56.6, "water_pct": 50.4, "waist_cm": null, "source": "Keep 体脂秤", "note": "标准空腹光脚测量。BMI 27.9；骨骼肌率 39.6%；去脂体重 59.7 kg；原文同时记载 FFMI 19.7 和修正约 20.1，口径待核；内脏脂肪等级 13；皮下脂肪 19.5%；基础代谢 1676 kcal；骨量 3.1 kg。Keep 七日趋势显示体重约下降 0.25 kg、体脂约下降 0.2%，近 7 天运动消耗 2722 kcal。较 12-23 06:15 为 -0.20 kg，但该次测量尚未录入档案。"}
+    {"date": "2026-12-24", "time": "07:30", "weight_kg": 84.35, "body_fat_pct": 29.2, "muscle_kg": 56.6, "water_pct": 50.4, "waist_cm": null, "source": "Keep 体脂秤", "note": "标准空腹光脚测量。BMI 27.9；骨骼肌率 39.6%；去脂体重 59.7 kg；原文同时记载 FFMI 19.7 和修正约 20.1，口径待核；内脏脂肪等级 13；皮下脂肪 19.5%；基础代谢 1676 kcal；骨量 3.1 kg。Keep 七日趋势显示体重约下降 0.25 kg、体脂约下降 0.2%，近 7 天运动消耗 2722 kcal。较 12-23 06:15 为 -0.20 kg，但该次测量尚未录入档案。"},
+    {"date": "2026-12-28", "time": "07:29", "weight_kg": 83.75, "body_fat_pct": 28.9, "muscle_kg": 56.6, "water_pct": 50.6, "waist_cm": null, "source": "Keep 体脂秤", "note": "空腹光脚。BMI 27.7；骨骼肌率 39.8%；去脂体重 59.5 kg；原文 FFMI 19.7；水量 42.38 kg；内脏脂肪等级 12；皮下脂肪 19.3%；基础代谢 1667 kcal；骨量 3.0 kg；蛋白质 12.8%；得分 67。原文记近 6 天运动消耗 1101 kcal。主观感觉裤腰变松，未测腰围。"}
   ],
   "sleep": [
     {"date": "2026-12-10", "duration_min": 425, "score": "87–88", "deep_pct": 28, "rem_pct": 39, "source": "Keep Watch Pilot 1", "note": "12-09 练胸当晚"},
@@ -134,6 +135,24 @@
       ],
       "feeling": "整体发力感好；腿部大肌群训练时心率很快升至约 150 bpm。深蹲收尾加组；腿弯举第 2–3 组泵感强但未力竭，第 4 组接近力竭且未见明显小腿代偿；髋外展第 4 组最后 2 次出现代偿；髋内收第 2–4 组力竭；腿屈伸第 4 组有轻微弹腿发力。提踵未报告明显抽筋或剧痛。",
       "context": "12-23 因往返约 400 km 长途出差被动休息，原定 Day A 顺延至今日。热身约 0.5 km，收尾 2.30 km、面板 152 kcal、平均心率未测；跑步机合计约 28:56 和 2.80 km。收尾面板显示 6% 坡度、5.9 km/h；原文将 6% 是否为主动降坡护跟腱、是否全程未扶手及跟腱即时体感列为待确认，未记录为已确认事实。"
+    },
+    {
+      "id": "2026-12-28-c", "date": "2026-12-28", "start": "12:20", "type": "C", "title": "胸 + 肩 + 坡走", "duration_min": 69.33,
+      "strength_sets": 19, "cardio": "9% 坡度、6.0 km/h 快走 25 分钟", "distance_km": null,
+      "heart_rate": {"avg": 120, "max": 143, "source": "Keep Watch Pilot 1"},
+      "telemetry": [
+        {"device": "Keep Watch Pilot 1", "duration": "01:09:20", "energy_kcal": 526, "load": 28, "hr_avg": 120, "hr_max": 143, "aerobic_effect": 2.5, "anaerobic_effect": 0.0, "note": "总时长 01:09:22；原文记录燃脂 43:18、暖身 25:23，143–157 bpm 仅 00:03。"},
+        {"device": "小米手环 11", "duration": "01:09:05", "active_kcal": 545, "total_kcal": 670, "load": 61, "recovery_h": 22, "hr_avg": 124, "hr_max": 148, "aerobic_effect": 3.1, "anaerobic_effect": 0.0, "note": "热身 03:30、燃脂 55:23、有氧 09:56；无氧与极限区均为 00:00，元气值 +20。"}
+      ],
+      "exercises": [
+        "哑铃侧平举 4 组：单手 5 kg × 12；7.5 kg × 12 × 2；7.5 kg × 10",
+        "坐姿推胸 / 微上斜推胸 5 组：50 kg × 12 × 3；40 kg × 12；40 kg × 10",
+        "反向蝴蝶机飞鸟 4 组：20 kg × 12；25 kg × 12；25 kg × 10；20 kg × 10",
+        "正向蝴蝶机夹胸 4 组：30 kg × 12；30 kg × 11；35 kg × 10；30 kg × 10",
+        "坡走后补推胸 2 组：40 kg × 12 × 2"
+      ],
+      "feeling": "侧平举 5 kg 很轻松，7.5 kg 末组最后 2 次有轻微代偿。推胸前几组发力偏肩后方，胸部泵感弱；降至 40 kg 补组后胸部感觉略有恢复。夹胸前两组肘伸得太直、后束发力明显；第 3 组微屈肘找到少许胸肌感觉。练后穿衣时胸部发空，抬臂有些费力。",
+      "context": "出差返程，3 天驾驶约 800 km，期间未锻炼、未饮酒，饮食克制。近 4 晚自述卧床共 27h30m（非实际睡眠时长），起床疲惫；其中 12-26/27 自述入睡延迟近 2 小时。器械排队导致先做侧平举；反向飞鸟在夹胸前完成。原文汇总 4 项 17 组 191 次、双手计 5640 kg，未计坡走后补推胸 2 组；按全部明细为 19 组 215 次、双手计 6600 kg（单手计 6285 kg）。坡走理论距离 2.50 km、爬升约 225 m，非实测；原文 ACSM 估算总耗 311 kcal、净耗 274 kcal。未记录提踵。原文认为顺序和疲劳可能影响胸部发力；建议下轮先推胸再夹胸，属于复盘建议。"
     }
   ]
 }

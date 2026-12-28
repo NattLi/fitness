@@ -47,7 +47,9 @@ def validate(data):
     assert data["schema_version"] == 1
     assert data["cycle"] == ["A", "B", "C"]
     assert data["plan"]["next"] in data["templates"]
-    assert data["plan"]["sequence_before_regular_cycle"][0] == data["plan"]["next"]
+    pending = data["plan"]["sequence_before_regular_cycle"]
+    if pending:
+        assert pending[0] == data["plan"]["next"]
     seen = set()
     for workout in data["workouts"]:
         assert workout["id"] not in seen, f"Duplicate workout: {workout['id']}"
@@ -121,7 +123,9 @@ def workout_card(item):
         '<div class="device-row"><strong>' + h(t["device"]) + '</strong><span>' +
         ' · '.join(h(v) for v in [t.get("duration"),
                   f'{t["hr_avg"]}/{t["hr_max"]} bpm' if t.get("hr_avg") is not None and t.get("hr_max") is not None else None,
-                  f'{t["load"]} TL' if t.get("load") is not None else None] if v) +
+                  f'{t["load"]} TL' if t.get("load") is not None else None,
+                  f'{t["energy_kcal"]} kcal' if t.get("energy_kcal") is not None else None,
+                  f'活动 {t["active_kcal"]} / 总计 {t["total_kcal"]} kcal' if t.get("active_kcal") is not None and t.get("total_kcal") is not None else None] if v) +
         '</span>' + (f'<small>{h(t["note"])}</small>' if t.get("note") else '') + '</div>'
         for t in item["telemetry"]
     )
