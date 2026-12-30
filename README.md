@@ -5,7 +5,7 @@
 ## 当前状态
 
 - 已整理 2026-12-09 至 12-28 的 8 次训练、8 条身体测量和 3 条睡眠记录。
-- 12-24 完成 Day A，12-28 完成 Day C。下一练 Day A，恢复 A→B→C 松散循环。每周没有固定训练日。
+- 12-24 完成 Day A，12-28 完成 Day C。12-30 午间计划先练 Day B，之后依次 Day A、Day C，再恢复 A→B→C 松散循环。每周没有固定训练日。
 - 网站完全公开；数据、原文档和生成的页面都会进入同一个公开仓库。不要把密码、密钥或不打算公开的内容写入项目。
 - GitHub Pages 已设置为 `main` 分支的 `/docs` 目录，Cloudflare 已添加 `fitness` CNAME（DNS only）；权威 DNS 和公共解析器已返回正确记录，GitHub 已通过域名检查并开启强制 HTTPS。[公网网站](https://fitness.natt.cc/)已通过 HTTPS 验证。
 
@@ -40,7 +40,7 @@ python3 -m http.server 8765 --directory docs
 
 训练记录的 `id` 建议为 `YYYY-MM-DD-a`、`YYYY-MM-DD-b`、`YYYY-MM-DD-c`、`YYYY-MM-DD-run`；同日多次可在尾部加序号。`telemetry` 为各设备各一条；`heart_rate` 只写展示主值并说明来源。`exercises` 记录实际每组内容，不把模板当成已完成。`feeling` 保留体感原意，`context` 记录换序、天气、器械等背景。
 
-`plan.sequence_before_regular_cycle` 表示回到普通循环前仍待完成的模块。当前已清空；常规循环按 A→B→C 逐次推进，不按星期排课。
+`plan.sequence_before_regular_cycle` 表示回到普通循环前仍待完成的模块。当前为 `["B", "A", "C"]`，每次实际完成后依次移除。常规循环按 A→B→C 逐次推进，不按星期排课。
 
 ## GitHub Pages 与域名
 

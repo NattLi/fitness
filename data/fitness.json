@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_through": "2026-12-28",
+  "updated_through": "2026-12-30",
   "source": "nanli-fitness-github.md",
   "cycle": ["A", "B", "C"],
   "plan": {
-    "next": "A",
-    "date": null,
+    "next": "B",
+    "date": "2026-12-30",
     "status": "待执行",
     "based_on_workout_id": "2026-12-28-c",
-    "sequence_before_regular_cycle": [],
-    "reason": "2026-12-28 已完成 Day C；按当前松散循环，下一练为 Day A。",
-    "confirmed_at": "2026-12-28"
+    "sequence_before_regular_cycle": ["B", "A", "C"],
+    "reason": "12-30 午间计划先练 Day B。因今日自觉绝对力量状态欠佳，且上次练背为 12-21，将原定 Day A 与 Day B 对调。之后依次安排 Day A、Day C，再恢复松散循环。",
+    "confirmed_at": "2026-12-30"
   },
   "templates": {
     "A": {

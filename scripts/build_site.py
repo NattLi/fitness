@@ -238,7 +238,7 @@ def build(data):
       <div><span>最新准确体重</span><strong>{latest_weight['weight_kg']:.2f}<small>kg</small></strong><small>{h(latest_weight['date'])}</small></div>
       <div><span>近 7 天体重均值</span><strong>{metric(week_avg, '', 2)}<small>kg</small></strong><small>{len(week)} 次有效测量</small></div></section>
     <section class="content-section next-section" id="next"><div class="section-heading"><div><span class="section-kicker">01 / NEXT SESSION</span><h2>下一练</h2></div><p>按 A → B → C 松散循环，临时调整会写明原因。</p></div>
-      <div class="next-grid"><article class="next-card" data-day="{h(next_kind)}"><div class="next-top"><span class="status-pill">{h(data['plan']['status'])}</span><span>日期待定</span></div>
+      <div class="next-grid"><article class="next-card" data-day="{h(next_kind)}"><div class="next-top"><span class="status-pill">{h(data['plan']['status'])}</span><span>{h('计划 ' + data['plan']['date']) if data['plan'].get('date') else '日期待定'}</span></div>
         <div class="next-title"><span>DAY {h(next_kind)}</span><h3>{h(next_template['title'])}</h3><p>{h(next_template['subtitle'])}</p></div>
         <div class="sequence"><span>后续顺序</span><strong>{h(upcoming)}</strong></div><p class="reason">{h(data['plan']['reason'])}</p></article>
         <article class="plan-card"><div class="card-title"><h3>训练清单</h3><span>计划目标 · 上次实练</span></div><ol>{plan_rows}</ol>
