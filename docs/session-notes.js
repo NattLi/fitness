@@ -9,7 +9,8 @@
   const pad = (n) => String(n).padStart(2, "0");
   const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   const planType = form.dataset.planType;
-  const key = `natt-fitness-notes-${date}-${planType}`;
+  const profile = form.dataset.profile || "Natt";
+  const key = profile === "Natt" ? `natt-fitness-notes-${date}-${planType}` : `natt-fitness-notes-${profile}-${date}-${planType}`;
 
   try {
     const saved = JSON.parse(localStorage.getItem(key) || "{}");
@@ -46,14 +47,14 @@
       return;
     }
     const data = {
-      schema_version: 2, source: "web_session_notes", date,
+      schema_version: 2, source: "web_session_notes", profile, date,
       plan_type: planType, plan_title: form.dataset.planTitle, exercises
     };
     const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], {type: "application/json;charset=utf-8"});
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${date}-day-${planType.toLowerCase()}-notes.json`;
+    link.download = `${date}-${profile.toLowerCase()}-day-${planType.toLowerCase()}-notes.json`;
     document.body.append(link);
     link.click();
     link.remove();

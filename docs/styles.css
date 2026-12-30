@@ -59,6 +59,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .topbar nav { display: flex; gap: clamp(18px, 2.5vw, 40px); margin: auto; font-size: 14px; font-weight: 650; }
 .topbar nav a { color: #d4d6cf; transition: color .15s; }
 .topbar nav a:hover { color: var(--lime); }
+.profile-switch { display: flex; align-items: center; gap: 8px; padding: 9px var(--gutter); background: #e8ebe2; border-bottom: 1px solid var(--line); }
+.profile-switch span { color: var(--muted); font-size: 12px; margin-right: 5px; }
+.profile-switch a { padding: 4px 15px; border: 1px solid #c7ccbf; border-radius: 30px; font-size: 13px; font-weight: 750; }
+.profile-switch a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+.profile-hero { padding: clamp(35px, 6vw, 90px) var(--gutter); background: var(--lime); }
+.profile-hero h1 { font: italic 900 clamp(64px, 12vw, 160px)/1 var(--display); letter-spacing: -.08em; margin: 12px 0; }
+.profile-hero p { margin-bottom: 12px; }
 .updated { color: #adb1a8; font-size: 11px; white-space: nowrap; }
 .hero {
   display: grid;

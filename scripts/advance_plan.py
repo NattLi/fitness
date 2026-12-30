@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Advance the loose A/B/C cycle after Codex adds a confirmed strength workout."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -38,8 +39,12 @@ def advance(data):
 
 
 if __name__ == "__main__":
-    data = json.loads(PATH.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--profile", choices=("natt", "ying"), default="natt")
+    args = parser.parse_args()
+    path = PATH if args.profile == "natt" else ROOT / "data" / "ying.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
     count = advance(data)
     if count:
-        PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Advanced {count} workout(s); next is Day {data['plan']['next']}")

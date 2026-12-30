@@ -2,6 +2,8 @@
 
 个人训练档案与静态网页。网页入口为 [`docs/index.html`](docs/index.html)，公开仓库为 [NattLi/fitness](https://github.com/NattLi/fitness)，域名为 `fitness.natt.cc`。历史总档案保留在 [`nanli-fitness-github.md`](nanli-fitness-github.md)；从现在起，新增记录写入 [`data/fitness.json`](data/fitness.json)，网页由脚本重新生成。
 
+网站顶部可切换 Natt 和 Ying。Ying 的训练记录与计划保存在 [`data/ying.json`](data/ying.json)。生成脚本同时更新两个页面。推进 Ying 的已完成训练循环时使用 `python3 scripts/advance_plan.py --profile ying`，默认命令仍用于 Natt。
+
 ## 当前状态
 
 - 已整理 2026-12-09 至 12-28 的 8 次训练、8 条身体测量和 3 条睡眠记录。
@@ -35,7 +37,7 @@ python3 -m http.server 8765 --directory docs
 
 1. 对照原话和截图，在 `data/fitness.json` 增加一条训练、体重或睡眠记录。没有提供的字段用 `null`；近似值加 `"approximate": true`。每次训练保留客观记录、主观体感、设备来源和异常说明。
 2. 如果新增的是力量训练，运行 `python3 scripts/advance_plan.py`。它只在实际类型与当前计划一致时自动推进；若你临时换序，先把你确认的新顺序及原因写入 `plan`，再推进。独立跑步不改变 A/B/C 顺序。
-3. 更新 `updated_through`，运行 `python3 scripts/build_site.py`，检查首页的下一练、该次训练详情和趋势图。网页中不推测未提供的数值。
+3. 更新对应档案的 `updated_through`，运行 `python3 scripts/build_site.py`，检查对应页面的下一练、该次训练详情和趋势图。网页中不推测未提供的数值。
 4. 将数据和生成网页一起提交到 Git，推送至 `main` 分支。GitHub Pages 从 `/docs` 发布。
 
 训练记录的 `id` 建议为 `YYYY-MM-DD-a`、`YYYY-MM-DD-b`、`YYYY-MM-DD-c`、`YYYY-MM-DD-run`；同日多次可在尾部加序号。`telemetry` 为各设备各一条；`heart_rate` 只写展示主值并说明来源。`exercises` 记录实际每组内容，不把模板当成已完成。`feeling` 保留体感原意，`context` 记录换序、天气、器械等背景。

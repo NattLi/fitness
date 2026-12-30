@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "fitness.json"
 OUT = ROOT / "docs"
+YING_DATA = ROOT / "data" / "ying.json"
 
 EXERCISE_ALIASES = {
     "史密斯架深蹲": ("史密斯架深蹲", "史密斯深蹲"),
@@ -77,6 +78,13 @@ def metric(value, suffix="", decimals=0):
     if value is None:
         return "—"
     return f"{value:.{decimals}f}{suffix}" if isinstance(value, (int, float)) else f"{value}{suffix}"
+
+
+def profile_switch(active):
+    return '<nav class="profile-switch" aria-label="切换训练档案"><span>训练档案</span>' + "".join(
+        f'<a href="{url}"{" aria-current=page" if name == active else ""}>{name}</a>'
+        for name, url in (("Natt", "index.html"), ("Ying", "ying.html"))
+    ) + '</nav>'
 
 
 def chart_svg(points, key, title, suffix, color):
@@ -229,6 +237,7 @@ def build(data):
     <header class="topbar"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M5 27 12 9h6l-7 18zm10 0L22 9h6l-7 18zm10 0 5-13h5l-5 13z"/></svg></span><span>NATT <b>FITNESS</b></span></a>
       <nav aria-label="主导航"><a href="#next">下一练</a><a href="#history">训练记录</a><a href="#trends">身体趋势</a></nav>
       <span class="updated">记录更新至 {h(data['updated_through'])}</span></header>
+    {profile_switch("Natt")}
     <main id="top"><section class="hero"><div class="hero-copy"><span class="section-kicker"><span class="live-dot"></span> YOUR TRAINING JOURNAL</span>
       <h1>每一次训练，<br><em>都有迹可循。</em></h1><p>看清下一步，回顾每一步。力量、有氧、体感和身体数据，放在同一份持续更新的档案里。</p>
       <div class="hero-actions"><a class="button primary" href="#next">查看下一练 <span>↗</span></a><a class="button ghost" href="#history">回看训练记录</a></div></div>
@@ -276,10 +285,58 @@ def build(data):
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
 
+def build_ying(data):
+    workouts = sorted(data["workouts"], key=lambda x: (x["date"], x.get("start") or ""), reverse=True)
+    kind = data["plan"]["next"]
+    template = data["templates"][kind]
+    previous = next((x for x in workouts if x["type"] == kind), None)
+    label = f'上次 {previous["date"][5:]}' if previous else "暂无同类训练记录"
+    rows = "".join(
+        f'<li><span class="plan-number">{i:02d}</span><span class="plan-exercise"><strong>{h(x["name"])}</strong>'
+        f'<small>{h(x["cue"])}</small><small class="last-reference">{h(label)} · {h(previous_reference(x, previous))}</small></span>'
+        f'<b>{h(x["target"])}</b></li>' for i, x in enumerate(template["exercises"], 1)
+    )
+    fields = "".join(
+        f'<label class="note-field"><span>{h(x["name"])}</span><textarea data-name="{h(x["name"])}" rows="2" '
+        f'placeholder="填写实际重量、组数、次数或体感"></textarea></label>' for x in template["exercises"]
+    )
+    pending = data["plan"]["sequence_before_regular_cycle"]
+    sequence = " → ".join("Day " + x for x in pending) + " → 常规循环" if pending else "Day A → Day B → Day C · 松散循环"
+    page = f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111211"><title>Ying · Natt Fitness</title><link rel="stylesheet" href="styles.css"></head><body>
+    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M5 27 12 9h6l-7 18zm10 0L22 9h6l-7 18zm10 0 5-13h5l-5 13z"/></svg></span><span>NATT <b>FITNESS</b></span></a>
+    <nav aria-label="主导航"><a href="#next">下一练</a><a href="#history">训练记录</a></nav><span class="updated">记录更新至 {h(data["updated_through"])}</span></header>
+    {profile_switch("Ying")}
+    <main id="top"><section class="profile-hero"><span class="section-kicker">YOUR TRAINING JOURNAL</span><h1>Ying</h1>
+    <p>记录每一次练习，按自己的节奏建立力量。</p><div class="hero-actions"><a class="button primary" href="#next">查看下一练 ↗</a><a class="button ghost" href="#history">回看训练记录</a></div></section>
+    <section class="content-section" id="next"><div class="section-heading"><div><span class="section-kicker">01 / NEXT SESSION</span><h2>下一练</h2></div><p>入门安排可按体感减量，训练日之间留出恢复时间。</p></div>
+    <div class="next-grid"><article class="next-card" data-day="{h(kind)}"><div class="next-top"><span class="status-pill">{h(data["plan"]["status"])}</span><span>日期待定</span></div>
+    <div class="next-title"><span>DAY {h(kind)}</span><h3>{h(template["title"])}</h3><p>{h(template["subtitle"])}</p></div>
+    <div class="sequence"><span>后续顺序</span><strong>{h(sequence)}</strong></div><p class="reason">{h(data["plan"]["reason"])}</p></article>
+    <article class="plan-card"><div class="card-title"><h3>训练清单</h3><span>计划目标 · 上次实练</span></div><ol>{rows}</ol>
+    <a class="notes-link" href="#session-notes">填写训练时备注 ↓</a></article></div>
+    <section class="session-notes" id="session-notes"><div class="notes-heading"><span class="section-kicker">SESSION NOTES</span><h3>训练时备注</h3></div>
+    <p class="notes-intro">直接填写每个动作的实际情况和感受，练完保存 JSON。</p>
+    <form id="notes-form" data-profile="Ying" data-plan-type="{h(kind)}" data-plan-title="{h(template["title"])}" hidden>
+    <div class="notes-fields">{fields}</div><div class="notes-actions"><button class="notes-save" type="submit">保存 JSON ↓</button>
+    <button class="notes-reset" type="button" id="notes-reset">清空备注</button></div><p class="notes-status" id="notes-status" role="status"></p></form></section></section>
+    <section class="content-section" id="history"><div class="section-heading"><div><span class="section-kicker">02 / TRAINING LOG</span><h2>训练记录</h2></div></div>
+    <div class="filter-row" role="group" aria-label="筛选训练"><button class="filter active" data-filter="ALL" aria-pressed="true">全部</button>
+    <button class="filter" data-filter="A" aria-pressed="false">Day A</button><button class="filter" data-filter="B" aria-pressed="false">Day B</button>
+    <button class="filter" data-filter="C" aria-pressed="false">Day C</button><button class="filter" data-filter="RUN" aria-pressed="false">跑步</button></div>
+    <div class="workout-list">{"".join(workout_card(x) for x in workouts)}</div></section></main>
+    <footer><span>NATT FITNESS / YING</span><span>数据截至 {h(data["updated_through"])}</span></footer>
+    <script src="app.js" defer></script><script src="session-notes.js" defer></script></body></html>'''
+    (OUT / "ying.html").write_text(page, encoding="utf-8")
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     validate(data)
     build(data)
+    ying = json.loads(YING_DATA.read_text(encoding="utf-8"))
+    validate(ying)
+    build_ying(ying)
     print(f"Validated {len(data['workouts'])} workouts, {len(data['body'])} body records, {len(data['sleep'])} sleep records; built {OUT / 'index.html'}")
 
 
