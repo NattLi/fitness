@@ -157,7 +157,10 @@
     {
       "id": "2026-12-30-b", "date": "2026-12-30", "start": null, "type": "B", "title": "背 + 手臂 + 45° 飞鸟 + 坡走", "duration_min": null,
       "strength_sets": 22, "cardio": "20 分钟，速度 6，坡度 9（面板）", "distance_km": null,
-      "heart_rate": null, "telemetry": [],
+      "heart_rate": {"avg": 123, "max": 141, "source": "小米手环 11"},
+      "telemetry": [
+        {"device": "小米手环 11", "duration": "01:15:19", "active_kcal": 568, "total_kcal": 704, "load": 61, "recovery_h": 26, "hr_avg": 123, "hr_max": 141, "aerobic_effect": 3.4, "note": "12:32 开始记录；热身 04:34、燃脂 01:02:44、有氧 07:38、无氧与极限均为 00:00。元气值 +15。记录漏掉开头约 2–3 组高位下拉，并持续至去洗澡。"}
+      ],
       "exercises": [
         "高位下拉：40 kg × 12；45 kg × 12 × 2；45 kg × 10",
         "辅助引体向上：75 kg 辅助 × 10 / 8 / 8 / 8 次",

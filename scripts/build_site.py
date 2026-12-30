@@ -158,6 +158,9 @@ def workout_card(item):
         ' · '.join(h(v) for v in [t.get("duration"),
                   f'{t["hr_avg"]}/{t["hr_max"]} bpm' if t.get("hr_avg") is not None and t.get("hr_max") is not None else None,
                   f'{t["load"]} TL' if t.get("load") is not None else None,
+                  f'有氧效果 {t["aerobic_effect"]}' if t.get("aerobic_effect") is not None else None,
+                  f'无氧效果 {t["anaerobic_effect"]}' if t.get("anaerobic_effect") is not None else None,
+                  f'设备建议恢复 {t["recovery_h"]} 小时' if t.get("recovery_h") is not None else None,
                   f'{t["energy_kcal"]} kcal' if t.get("energy_kcal") is not None else None,
                   f'活动 {t["active_kcal"]} / 总计 {t["total_kcal"]} kcal' if t.get("active_kcal") is not None and t.get("total_kcal") is not None else None] if v) +
         '</span>' + (f'<small>{h(t["note"])}</small>' if t.get("note") else '') + '</div>'
